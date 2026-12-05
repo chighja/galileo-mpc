@@ -1,0 +1,17 @@
+{
+  "name": "Galileo",
+  "manufacturer": "BIG1990",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "Gal1",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "file32": "VST/galileo-arm32.so",
+  "file64": "VST/galileo-arm64.so",
+  "description": "Galileo: a six-voice Juno-style polysynth (Juno-6, Juno-60 and Juno-106 models) on the Ultramaster KR-106 engine, with the 256 factory patches, chorus, arpeggiator and hold.",
+  "author": "BIG1990",
+  "url": "",
+  "license": "GPL-3.0-or-later"
+}
