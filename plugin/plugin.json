@@ -1,7 +1,7 @@
 {
   "name": "Galileo",
   "manufacturer": "BIG1990",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "format": "vst2",
   "kind": "instrument",
   "uid": "Gal1",

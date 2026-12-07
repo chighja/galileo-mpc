@@ -17,6 +17,7 @@ EXTRA = [  # appended after jn106's 49: BIG1990 delay and reverb (not in the ori
     ("fx_rv_size", 'floatParam("fx_rv_size", "Reverb Size", 0.0f, 100.0f, 60.0f, "%", 0)', 60.0),
     ("fx_rv_decay", 'floatParam("fx_rv_decay", "Reverb Decay", 0.3f, 10.0f, 2.5f, "s", 1)', 2.5),
     ("fx_rv_mix", 'floatParam("fx_rv_mix", "Reverb Mix", 0.0f, 100.0f, 25.0f, "%", 0)', 25.0),
+    ("analog_noise", 'floatParam("analog_noise", "Analog Noise", 0.0f, 100.0f, 0.0f, "%", 0)', 0.0),
 ]
 add, idl = [], []
 for p in P:

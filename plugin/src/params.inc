@@ -57,6 +57,7 @@
     addParam(choiceParam("fx_rv_type", "Reverb Type", {"Room", "Hall", "Plate"}, 1)); \
     addParam(floatParam("fx_rv_size", "Reverb Size", 0.0f, 100.0f, 60.0f, "%", 0)); \
     addParam(floatParam("fx_rv_decay", "Reverb Decay", 0.3f, 10.0f, 2.5f, "s", 1)); \
-    addParam(floatParam("fx_rv_mix", "Reverb Mix", 0.0f, 100.0f, 25.0f, "%", 0));
+    addParam(floatParam("fx_rv_mix", "Reverb Mix", 0.0f, 100.0f, 25.0f, "%", 0)); \
+    addParam(floatParam("analog_noise", "Analog Noise", 0.0f, 100.0f, 0.0f, "%", 0));
 static const int kDspIds[] = {kTuning, kMasterVol, kPortaRate, kBenderDco, kBenderVcf, kBenderLfo, kPortaMode, kTranspose, kHold, kArpeggio, kArpMode, kArpRange, kArpRate, kLfoRate, kLfoDelay, kLfoMode, kDcoLfo, kDcoPwm, kPwmMode, kDcoPulse, kDcoSaw, kDcoSubSw, kOctTranspose, kDcoSub, kDcoNoise, kHpfFreq, kVcfFreq, kVcfRes, kVcfEnvInv, kVcfEnv, kVcfLfo, kVcfKbd, kVcaMode, kVcaLevel, kEnvA, kEnvD, kEnvS, kEnvR, kAdsrMode, kSetChorusOff, kChorusI, kChorusII, kSetOversample, kSetOscMode, kSetIgnoreVel, kSetArpLimitKbd, kSetMonoRetrig, kSetArpSync, kSetArpDiv};
-static const int kNumHostParams = 58;
+static const int kNumHostParams = 59;

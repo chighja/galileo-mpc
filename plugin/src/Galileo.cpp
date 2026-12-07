@@ -108,6 +108,7 @@ public:
             while (ev < ctx.numMidiEvents && ctx.midi[ev].sampleOffset <= pos) handleMidi(ctx.midi[ev++]);
             if (ev < ctx.numMidiEvents) n = std::min(n, std::max(1, ctx.midi[ev].sampleOffset - pos));
             dsp_.mMasterVol = masterVol_;
+            { const float ns = get(kFx + 9) * 0.01f; dsp_.mNoiseFloorMul = ns; dsp_.mChorus.SetNoiseScale(ns); }
             dsp_.ProcessBlock(nullptr, ch_, 2, n);
             for (int i = 0; i < n; i++) { out0[pos + i] = ch_[0][i]; out1[pos + i] = ch_[1][i]; }
             pos += n;

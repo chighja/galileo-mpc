@@ -57,4 +57,5 @@ KR-106's code and patches. The source is this repository.
 
 ## Changelog
 
+- **1.0.1** The Juno chorus's modelled analog hiss and BBD leakage (a swirling stereo static, audible with no key held) is now off by default. New host parameter "Analog Noise" (0-100%) brings it back for hardware realism.
 - **1.0.0** First release.

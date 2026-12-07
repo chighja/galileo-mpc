@@ -775,6 +775,9 @@ static constexpr float kCenterDelayMs = 3.30f;   // was 3.20f
     outR = dryMix * input + wetMix * wet1;
   }
 
+  // Galileo: scale the modelled analog hiss, BBD leakage and clock clicks (0 = silent, 1 = hardware level)
+  void SetNoiseScale(float s) { mAnalogMul = s; mClockMul = s; mMainsMul = s; }
+
 private:
   void ConfigureMode()
   {
