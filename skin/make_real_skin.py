@@ -118,23 +118,53 @@ def led(im, cx, cy, on):
 
 
 def knob(im, cx, cy, r, v):
-    """A black knob with a white pointer, turning 270 degrees."""
+    """A machined knob: dark knurled skirt, brushed-aluminium cap, a pointer with a blue lamp, and a lit value arc, turning 270 degrees."""
+    import numpy as np
     a = math.radians(-135 + 270 * v)
-    glow(im, cx + 2, cy + 6, r * 0.8, (0, 0, 0), 150)   # blur reaches about 1.2 r: the frame is 2 r + 60 wide
+    glow(im, cx + 2, cy + 7, r * 0.85, (0, 0, 0), 160)
     d = ImageDraw.Draw(im)
-    d.ellipse([S(cx - r), S(cy - r), S(cx + r), S(cy + r)], fill=(10, 10, 10))
-    body = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    bd = ImageDraw.Draw(body)
-    rr = r - 4
-    for i in range(14):   # a domed top: lighter toward the upper left
-        t = i / 13
-        c = int(70 - 48 * t)
-        bd.ellipse([S(cx - rr * (1 - t * 0.55) - 5 * (1 - t)), S(cy - rr * (1 - t * 0.55) - 6 * (1 - t)),
-                    S(cx + rr * (1 - t * 0.55) - 5 * (1 - t)), S(cy + rr * (1 - t * 0.55) - 6 * (1 - t))], fill=(c, c, c + 2, 255))
-    im.alpha_composite(body)
+    # value arc around the knob (PIL angles run clockwise from 3 o'clock; -135 deg from 12 o'clock is 135 deg here)
+    ra = r + 6
+    box = [S(cx - ra), S(cy - ra), S(cx + ra), S(cy + ra)]
+    d.arc(box, 135, 405, fill=(30, 34, 44), width=S(4))
+    if v > 0.004:
+        glow(im, cx, cy, ra, (40, 120, 255), 60)
+        d = ImageDraw.Draw(im)
+        d.arc(box, 135, 135 + 270 * v, fill=(90, 170, 255), width=S(4))
+    # skirt
+    d.ellipse([S(cx - r), S(cy - r), S(cx + r), S(cy + r)], fill=(8, 8, 9))
+    d.ellipse([S(cx - r + 1.5), S(cy - r + 1.5), S(cx + r - 1.5), S(cy + r - 1.5)], fill=(34, 35, 38))
+    for k in range(48):   # knurling
+        ka = 2 * math.pi * k / 48
+        d.line([S(cx + math.sin(ka) * r * 0.80), S(cy - math.cos(ka) * r * 0.80), S(cx + math.sin(ka) * (r - 2.2)), S(cy - math.cos(ka) * (r - 2.2))],
+               fill=(78, 80, 86) if (math.sin(ka) * -0.5 + math.cos(ka) * 0.6) > -0.2 else (14, 14, 16), width=S(1.6))
+    # brushed cap: concentric fine grooves with a two-lobe sheen
+    cr = r * 0.76
+    n = int(S(cr * 2)) + 2
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+    c0 = (n - 1) / 2.0
+    dx, dy = xx - c0, yy - c0
+    rad = np.sqrt(dx * dx + dy * dy) / S(cr)
+    th = np.arctan2(dy, dx)
+    sheen = 0.5 + 0.5 * np.cos(2 * (th + 0.9))
+    base = 92 + 105 * sheen ** 1.6
+    base = base * (1.04 - 0.22 * rad ** 2)
+    grooves = 6 * np.sin(rad * S(cr) * 0.9) + 3 * np.sin(rad * S(cr) * 2.3)
+    lum = np.clip(base + grooves, 0, 255)
+    rgb = np.stack([lum * 0.98, lum * 0.99, lum * 1.03], -1).astype(np.uint8)
+    alpha = np.clip((1.0 - rad) * S(cr) * 1.2, 0, 1) * 255
+    cap = Image.fromarray(np.dstack([rgb, alpha.astype(np.uint8)]), "RGBA")
+    im.alpha_composite(cap, (int(round(S(cx) - c0)), int(round(S(cy) - c0))))
     d = ImageDraw.Draw(im)
-    d.line([S(cx + math.sin(a) * r * 0.25), S(cy - math.cos(a) * r * 0.25), S(cx + math.sin(a) * r * 0.86), S(cy - math.cos(a) * r * 0.86)],
-           fill=(246, 246, 242), width=S(4))
+    d.ellipse([S(cx - cr), S(cy - cr), S(cx + cr), S(cy + cr)], outline=(20, 20, 22), width=S(1.6))
+    # pointer: a dark groove on the cap and a blue lamp on the skirt
+    p0, p1 = r * 0.16, r * 0.70
+    d.line([S(cx + math.sin(a) * p0), S(cy - math.cos(a) * p0), S(cx + math.sin(a) * p1), S(cy - math.cos(a) * p1)], fill=(18, 18, 22), width=S(5))
+    d.line([S(cx + math.sin(a) * p0), S(cy - math.cos(a) * p0), S(cx + math.sin(a) * p1), S(cy - math.cos(a) * p1)], fill=(60, 64, 72), width=S(1.6))
+    lx, ly = cx + math.sin(a) * r * 0.885, cy - math.cos(a) * r * 0.885
+    glow(im, lx, ly, 9, (40, 120, 255), 150)
+    d = ImageDraw.Draw(im)
+    d.ellipse([S(lx - 3.2), S(ly - 3.2), S(lx + 3.2), S(ly + 3.2)], fill=(120, 190, 255))
 
 
 def rocker(im, cx, cy, pos, n, horizontal=False, length=92):
